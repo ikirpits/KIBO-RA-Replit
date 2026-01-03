@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIBO Requirements Auditor</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>KIBO Requirements Auditor</h1>
+            <p class="subtitle">Automated governance enforcement for KIBO hybrid SDLC</p>
+            <div style="margin-top: 10px; padding: 10px; background: #e3f2fd; border-radius: 6px; font-size: 0.9em;">
+                <strong>Backend API:</strong> <span id="apiUrl" style="color: #1976d2; font-family: monospace;">Not configured</span>
+                <button onclick="configureAPI()" style="margin-left: 10px; padding: 5px 10px; background: #1976d2; color: white; border: none; border-radius: 4px; cursor: pointer;">Configure</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <h2>Enter Requirements</h2>
+                <div class="input-mode-toggle">
+                    <button class="toggle-btn active" id="singleMode">Single Requirement</button>
+                    <button class="toggle-btn" id="batchMode">Batch Assessment</button>
+                </div>
+
+                <!-- Single Requirement Mode -->
+                <div id="singleInput" class="input-panel active">
+                    <form id="singleForm">
+                        <div class="form-group">
+                            <label for="requirement">Requirement Text:</label>
+                            <textarea 
+                                id="requirement" 
+                                name="requirement" 
+                                rows="4" 
+                                placeholder="Enter your requirement here, e.g., 'The user selects Bundles & Services and the system loads the Add TV menu'"
+                                required
+                            ></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Assess Requirement</button>
+                    </form>
+                </div>
+
+                <!-- Batch Mode -->
+                <div id="batchInput" class="input-panel">
+                    <form id="batchForm">
+                        <div class="form-group">
+                            <label for="requirements">Requirements (one per line or CSV file):</label>
+                            <textarea 
+                                id="requirements" 
+                                name="requirements" 
+                                rows="8" 
+                                placeholder="Enter multiple requirements, one per line:&#10;&#10;The user selects Bundles & Services and the system loads the Add TV menu&#10;The user selects AddTv and the system loads the Plan Selection screen&#10;..."
+                            ></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="csvFile">Or upload CSV file:</label>
+                            <input type="file" id="csvFile" accept=".csv">
+                            <small style="color: #666;">CSV should have requirements in the first column</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Assess All Requirements</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Assessing requirements...</p>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+            <div id="results" class="results hidden">
+                <h2>Assessment Results</h2>
+                <div id="resultsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/script_github.js"></script>
+    <script>
+        // Load API URL from localStorage or prompt user
+        function loadAPIUrl() {
+            let apiUrl = localStorage.getItem('kibo_api_url');
+            if (!apiUrl) {
+                // Try to prompt user on first load
+                setTimeout(() => {
+                    configureAPI();
+                }, 500);
+            } else {
+                document.getElementById('apiUrl').textContent = apiUrl;
+                // Set global API_BASE_URL for script_github.js
+                window.API_BASE_URL = apiUrl;
+            }
+        }
+
+        function configureAPI() {
+            const currentUrl = localStorage.getItem('kibo_api_url') || '';
+            const url = prompt('Enter your Colab backend API URL (e.g., https://xxx-xxx-xxx.ngrok.io):', currentUrl);
+            if (url) {
+                const cleanUrl = url.trim().replace(/\/$/, ''); // Remove trailing slash
+                localStorage.setItem('kibo_api_url', cleanUrl);
+                document.getElementById('apiUrl').textContent = cleanUrl;
+                window.API_BASE_URL = cleanUrl;
+                alert('API URL configured! You can now use the application.');
+            }
+        }
+
+        // Load on page load
+        loadAPIUrl();
+    </script>
+</body>
+</html>
+
+

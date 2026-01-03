@@ -1,0 +1,105 @@
+================================================================================
+HOW TO USE VALIDATION - STEP BY STEP
+================================================================================
+
+STEP 1: START HERE - Run the Simple Example
+--------------------------------------------
+Open your terminal/command prompt and type:
+
+    python simple_validation_example.py
+
+This will show you EXACTLY what validation does with just 2 requirements.
+You'll see:
+  - Ground truth values
+  - Predictions
+  - Errors calculated
+  - Overall metrics
+
+NO SETUP NEEDED - Just run it!
+
+
+STEP 2: Try the Test Script
+----------------------------
+Once you understand step 1, run:
+
+    python test_validation.py
+
+This does the same thing but:
+  - Uses more realistic example data
+  - Creates output files (JSON and CSV)
+  - Shows you what the full validation looks like
+
+NO SETUP NEEDED - Just run it!
+
+
+STEP 3: Use With Your Real Data
+--------------------------------
+When you're ready to validate your actual KIBO-RA results:
+
+1. Open validate_kibo_ra.py in a text editor
+
+2. Find the GROUND_TRUTH section (around line 20)
+   - This should have your expert assessments
+   - Format: {"R1": {"performance": 0.83, "security": 0.21, ...}, ...}
+
+3. Find the REQUIREMENTS section (around line 70)
+   - This should have your requirement texts
+   - Format: ["The user selects...", "The system loads...", ...]
+
+4. Run: python validate_kibo_ra.py
+
+5. Check the output:
+   - Console shows summary
+   - validation_report.json is created (all metrics)
+   - validation_report_detailed.csv is created (per-requirement details)
+
+
+WHAT EACH SCRIPT DOES:
+----------------------
+
+simple_validation_example.py
+  - Simplest possible example
+  - Shows step-by-step what validation does
+  - No files created, just prints to screen
+  - Use this to UNDERSTAND validation
+
+test_validation.py
+  - Example with realistic data
+  - Creates test_validation_report.json
+  - Creates test_validation_report_detailed.csv
+  - Use this to SEE what output looks like
+
+validate_kibo_ra.py
+  - Full validation with your actual data
+  - Uses KIBO-RA to get predictions
+  - Compares to your ground truth
+  - Creates validation_report.json
+  - Creates validation_report_detailed.csv
+  - Use this for REAL validation
+
+
+TROUBLESHOOTING:
+----------------
+
+"Command not found" or "python: command not found"
+  - Try: python3 simple_validation_example.py
+  - Or: py simple_validation_example.py
+
+"Module not found" or "No module named..."
+  - Make sure you're in the same folder as the scripts
+  - Make sure validation_metrics.py is in the same folder
+
+"File not found" or "Can't find krr.py"
+  - Make sure krr.py is in the same folder
+  - Or update the import path in validate_kibo_ra.py
+
+Still confused?
+  - Just run: python simple_validation_example.py
+  - Read the output - it explains everything step by step!
+
+
+================================================================================
+
+
+
+
